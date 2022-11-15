@@ -16,12 +16,14 @@ notification-utils is a repo shared as a dependency between notification-admin a
 
 ## How to run notification-utils locally
 
-Two methods:
+Four methods:
 
 * Install as a local dependency
 * Modify virtualenv files directly
+* As a mount in a devcontainer
+* As a volume in a docker image
 
-## Install as a local dependency
+### Install as a local dependency
 
 _Best when: You need to test code changes in both notification-admin and notification-api_
 
@@ -39,7 +41,7 @@ Process
 
 * You’ll need to re-do these steps every time you make changes to notification-utils in order to pull in the most recent code.
 
-## Modify virtualenv files directly
+### Modify virtualenv files directly
 
 _Best when: You are only testing changes in one downstream repo (notification-admin or notification-api)_
 
@@ -47,7 +49,7 @@ In VS Code, you can drill down into the definition of utils code, and it will br
 
 You’ll need to copy any changes into your notification-utils local repo to commit / push.
 
-## In a devcontainer
+### As a mount in a devcontainer
 
 Modify your `devcontainer.json` file to add :
 
@@ -63,7 +65,7 @@ Now you can uninstall the current package and use this to install the new one:
 pip install /nutils
 ```
 
-## In docker
+### As a volume in a docker image
 
 Under Services -> Dev -> Volumes, add: 
 
