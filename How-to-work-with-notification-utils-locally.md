@@ -68,7 +68,7 @@ pip install /nutils
 Under Services -> Dev -> Volumes, add: 
 
 ```sh
-- /Users/USERNAME/projects/notification-utils:/libs:cached
+- /Users/USERNAME/projects/notification-utils:/nutils:cached
 ```
 
 Full example:
