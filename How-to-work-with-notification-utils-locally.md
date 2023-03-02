@@ -4,7 +4,7 @@ notification-utils is a repo shared as a dependency between notification-admin a
 
 ## How to update notification-utils
 
-1. Bump the version number in notifications_utils > version.py
+1. Bump the version number in pyproject.toml (under [tool.poetry])
 1. Push up your changes and do a PR review / merge as normal
 1. Tag the merge commit with your new version:
     1. Checkout / update main
