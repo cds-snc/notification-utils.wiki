@@ -27,19 +27,17 @@ Four methods:
 
 _Best when: You need to test code changes in both notification-admin and notification-api_
 
-Pip allows you to install dependencies from local directories. This means we can change the code in our local notifications-utils repo, and then install that code directly into the admin and api projects to test before pushing anything to github.
+Poetry allows you to install dependencies from local directories. This means we can change the code in our local notifications-utils repo, and then install that code directly into the admin and api projects to test before pushing anything to github.
 
 Process
-* Comment out the existing install in both requirements-app and requirements.txt (they need to match for tests to work) It looks like this: 
-  `git+https://github.com/cds-snc/notifier-utils.git@42.1.4#egg=notifications-utils==42.1.4`
-* Find the absolute path to your local notification-utils directory and add it as a line in both requirements-app.txt and requirements.txt. Example: `file:///Users/USERNAME/Code/Notification/notification-utils#egg=notifications-utils==42.1.0`
-* Run `pip3 install -r requirements.txt --no-cache-dir`
-    * The flag makes sure pip pulls the modified files from the directory, instead of using the cached copy from the last time you installed. Important if you’ve made changes but haven’t changed the version number.
-    * For good measure, I like to delete the notification utils folders within the virtual environments dependencies before running the install command every time. It helps force a reinstall when the version number hasn’t changed between installs). See image below
+* Comment out the existing install in `pyproject.toml`. It looks like this: 
+  `notifications-utils = {git = "https://github.com/cds-snc/notifier-utils.git", rev = "50.3.3"}`
+* Find the absolute path to your local notification-utils distribution file and add it as a line in `pyproject.toml`. Example: `notifications-utils = { path = "file:///Users/USERNAME/Code/Notification/notification-utils/dist/notifications_utils-<version>.tar.gz" }`
+* Run `poetry install`
+    * For good measure, user the `--no-cache` flag to ensure that Poetry doesn't pick up and use the utils version found in the cache
+    * Alternatively, running `poetry lock --no-update` will update the `poetry.lock` file with the new locally specified dependency, updating the cache value.
 
-![image](https://user-images.githubusercontent.com/805567/201999376-5f1c38d1-2868-4599-a3cf-8d0ae79af88b.png)
-
-* You’ll need to re-do these steps every time you make changes to notification-utils in order to pull in the most recent code.
+* When changes are made to `notification_utils`, run `poetry build` to regenerate the dist file, then run `poetry install` in dependent projects.
 
 ### Modify virtualenv files directly
 
@@ -55,14 +53,14 @@ Modify your `devcontainer.json` file to add :
 
 ```json
 "mounts": [
-       "source=/Users/USERNAME/projects/notification-utils,target=/nutils,type=bind,consistency=cached"
+       "source=/Users/USERNAME/projects/notification-utils/dist,target=/nutils,type=bind,consistency=cached"
    ]
 ```
 
-Now you can uninstall the current package and use this to install the new one:
+Now update `pyproject.toml` with the following: `notifications-utils = { path = "/nutils/notifications_utils-<version>.tar.gz" }`, and install the new dependency.
 
 ```sh
-pip install /nutils
+poetry install
 ```
 
 ### As a volume in a docker image
@@ -70,7 +68,7 @@ pip install /nutils
 Under Services -> Dev -> Volumes, add: 
 
 ```sh
-- /Users/USERNAME/projects/notification-utils:/nutils:cached
+- /Users/USERNAME/projects/notification-utils/dist:/nutils:cached
 ```
 
 Full example:
@@ -94,7 +92,7 @@ services:
 Now you can uninstall the current package and use this to install the new one:
 
 ```sh
-pip install /nutils
+poetry install
 ```
 
 See this article for more details:
