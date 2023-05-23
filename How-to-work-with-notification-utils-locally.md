@@ -34,10 +34,10 @@ Process
   `notifications-utils = {git = "https://github.com/cds-snc/notifier-utils.git", rev = "50.3.3"}`
 * Find the absolute path to your local notification-utils distribution file and add it as a line in `pyproject.toml`. Example: `notifications-utils = { path = "file:///Users/USERNAME/Code/Notification/notification-utils/dist/notifications_utils-<version>.tar.gz" }`
 * Run `poetry install`
-    * For good measure, user the `--no-cache` flag to ensure that Poetry doesn't pick up and use the utils version found in the cache
-    * Alternatively, running `poetry lock --no-update` will update the `poetry.lock` file with the new locally specified dependency, updating the cache value.
+    * For good measure, use the `--no-cache` flag to ensure that Poetry doesn't pick up and use the utils version found in the cache
+    * Alternatively, running `poetry lock --no-update` will update the `poetry.lock` file with the new locally specified dependency, updating the cache value. NOTE: if you take this route, make sure to revert and update the `poetry.lock` file again. Do not check in changes to the lock file if they contain this local reference to utils.
 
-* When changes are made to `notification_utils`, run `poetry build` to regenerate the dist file, then run `poetry install` in dependent projects.
+* When changes are made to `notification_utils`, run `poetry build` to regenerate the dist file, then run `poetry install` in dependent projects to update the changes.
 
 ### Modify virtualenv files directly
 
