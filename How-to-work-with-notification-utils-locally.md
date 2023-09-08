@@ -11,7 +11,7 @@ notification-utils is a repo shared as a dependency between notification-admin a
     1. Example: `git tag -a 42.0.0 -m "42.0.0"`
 1. Push up the tag:
     1. git push origin --tags
-1. Update notification-admin and notification-api pyproject.toml file with the new notification-utils version number
+1. Update notification-admin and notification-api `pyproject.toml` file with the new notification-utils version number
 1. Update waffles: https://github.com/cds-snc/notification-utils/blob/main/.github/actions/waffles/requirements.txt
 
 ## How to run notification-utils locally
