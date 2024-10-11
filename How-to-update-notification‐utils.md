@@ -1,5 +1,3 @@
-## How to update notification-utils
-
 1. Bump the version number in pyproject.toml (under [tool.poetry])
 1. Update waffles: https://github.com/cds-snc/notification-utils/blob/main/.github/actions/waffles/requirements.txt
 1. Push up your changes and do a PR review / merge as normal
